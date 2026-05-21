@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { StyleSheet, Text, View, TouchableOpacity, Animated, Dimensions, ScrollView } from 'react-native';
+import { StyleSheet, Text, View, TouchableOpacity, Animated, Dimensions, ScrollView, Linking } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 
 const { width, height } = Dimensions.get('window');
@@ -104,6 +104,9 @@ export default function App() {
           </TouchableOpacity>
           <TouchableOpacity style={styles.secondaryBtn}>
             <Text style={styles.secondaryBtnText}>Learn More</Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.donateBtn} onPress={() => Linking.openURL('https://buymeacoffee.com/agillsonc')}>
+            <Text style={styles.donateBtnText}>☕ Buy Me a Coffee</Text>
           </TouchableOpacity>
           <View style={styles.quoteBox}>
             <Text style={styles.quoteText}>"{QUOTES[quoteIdx].text}"</Text>
@@ -211,7 +214,9 @@ const styles = StyleSheet.create({
   sub: { fontSize: 15, color: 'rgba(255,255,255,0.6)', textAlign: 'center', lineHeight: 22, marginBottom: 28, paddingHorizontal: 32 },
   primaryBtn: { backgroundColor: '#FF6B35', paddingVertical: 16, paddingHorizontal: 40, borderRadius: 50, marginBottom: 14 },
   primaryBtnText: { color: '#fff', fontSize: 17, fontWeight: '700' },
-  secondaryBtn: { borderWidth: 1, borderColor: 'rgba(255,255,255,0.3)', paddingVertical: 14, paddingHorizontal: 36, borderRadius: 50, marginBottom: 24 },
+  secondaryBtn: { borderWidth: 1, borderColor: 'rgba(255,255,255,0.3)', paddingVertical: 14, paddingHorizontal: 36, borderRadius: 50, marginBottom: 14 },
+  donateBtn: { borderWidth: 1, borderColor: '#FFD93D', paddingVertical: 12, paddingHorizontal: 32, borderRadius: 50, marginBottom: 24 },
+  donateBtnText: { color: '#FFD93D', fontSize: 14, fontWeight: '600' },
   secondaryBtnText: { color: 'rgba(255,255,255,0.75)', fontSize: 15 },
   quoteBox: { marginTop: 8, paddingHorizontal: 24, paddingVertical: 16, backgroundColor: 'rgba(255,255,255,0.05)', borderRadius: 16, borderLeftWidth: 3, borderLeftColor: '#FFD93D', marginHorizontal: 24 },
   quoteText: { color: 'rgba(255,255,255,0.75)', fontSize: 13, fontStyle: 'italic', lineHeight: 20, textAlign: 'center' },
